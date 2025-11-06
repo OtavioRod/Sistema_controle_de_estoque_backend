@@ -1,0 +1,16 @@
+{% extends 'estoque/base.html' %}
+{% block content %}
+<div class="box">
+  <h2 class="title is-4">{% if object %}Editar Categoria{% else %}Nova Categoria{% endif %}</h2>
+  <form method="post">{% csrf_token %}
+    <div class="field">
+      {{ form.nome.label_tag }}<div class="control">{{ form.nome }}</div>
+      {{ form.nome.errors }}
+    </div>
+    <div class="field is-grouped">
+      <div class="control"><button class="button is-primary" type="submit">Salvar</button></div>
+      <div class="control"><a class="button is-light" href="{% url 'categoria_list' %}">Cancelar</a></div>
+    </div>
+  </form>
+</div>
+{% endblock %}

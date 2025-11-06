@@ -1,0 +1,68 @@
+{% extends "estoque/base.html" %}
+{% block content %}
+<div class="columns">
+  <div class="column is-two-thirds">
+    <div class="box">
+      <h2 class="title is-4">Resumo</h2>
+      <div class="columns">
+        <div class="column">
+          <p class="heading">Produtos cadastrados</p>
+          <p class="title">{{ total_produtos }}</p>
+        </div>
+        <div class="column">
+          <p class="heading">Unidades em estoque</p>
+          <p class="title">{{ total_unidades }}</p>
+        </div>
+        <div class="column">
+          <p class="heading">Ações</p>
+          <p>
+            <a class="button is-primary" href="{% url 'produto_create' %}">Novo produto</a>
+            <a class="button is-link" href="{% url 'movimento_create' %}">Registrar movimento</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3 class="title is-5">Últimas movimentações</h3>
+      <table class="table is-fullwidth is-striped">
+        <thead>
+          <tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Qtd</th><th>Usuário</th></tr>
+        </thead>
+        <tbody>
+          {% for m in ultimas_movimentacoes %}
+            <tr>
+              <td>{{ m.created_at|date:"d/m/Y H:i" }}</td>
+              <td>{{ m.produto.nome }}</td>
+              <td>{{ m.get_tipo_movimento_display }}</td>
+              <td>{{ m.quantidade }}</td>
+              <td>{{ m.usuario }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5">Nenhuma movimentação recente.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="column">
+    <div class="box">
+      <h3 class="title is-5">Produtos com baixo estoque</h3>
+      <ul>
+        {% for e in baixo_estoque %}
+          <li>{{ e.produto.nome }} — {{ e.quantidade }} unidades</li>
+        {% empty %}
+          <li>Sem produtos com baixo estoque.</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="box">
+      <h3 class="title is-5">Atalhos</h3>
+      <p><a class="button is-primary is-fullwidth" href="{% url 'produto_create' %}">Novo produto</a></p>
+      <p class="mt-2"><a class="button is-link is-fullwidth" href="{% url 'movimento_create' %}">Novo movimento</a></p>
+      <p class="mt-2"><a class="button is-light is-fullwidth" href="{% url 'categoria_list' %}">Gerenciar categorias</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

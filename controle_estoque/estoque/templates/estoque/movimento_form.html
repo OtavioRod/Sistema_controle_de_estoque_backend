@@ -1,0 +1,33 @@
+{% extends 'estoque/base.html' %}
+{% block content %}
+<div class="box">
+  <h2 class="title is-4">{% if object %}Editar Movimento{% else %}Novo Movimento{% endif %}</h2>
+  <form method="post">{% csrf_token %}
+    <div class="field">
+      {{ form.produto.label_tag }}<div class="control">{{ form.produto }}</div>
+      {{ form.produto.errors }}
+    </div>
+    <div class="field">
+      {{ form.tipo_movimento.label_tag }}<div class="control">{{ form.tipo_movimento }}</div>
+      {{ form.tipo_movimento.errors }}
+    </div>
+    <div class="field">
+      {{ form.quantidade.label_tag }}<div class="control">{{ form.quantidade }}</div>
+      {{ form.quantidade.errors }}
+    </div>
+    <div class="field">
+      {{ form.usuario.label_tag }}<div class="control">{{ form.usuario }}</div>
+      {{ form.usuario.errors }}
+    </div>
+    <div class="field">
+      {{ form.fornecedor.label_tag }}<div class="control">{{ form.fornecedor }}</div>
+      {{ form.fornecedor.errors }}
+    </div>
+
+    <div class="field is-grouped">
+      <div class="control"><button class="button is-primary" type="submit">Salvar</button></div>
+      <div class="control"><a class="button is-light" href="{% url 'movimento_list' %}">Cancelar</a></div>
+    </div>
+  </form>
+</div>
+{% endblock %}

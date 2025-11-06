@@ -1,0 +1,38 @@
+{% extends 'estoque/base.html' %}
+{% block content %}
+<div class="box">
+  <div class="level">
+    <div class="level-left"><h2 class="title is-4">Produtos</h2></div>
+    <div class="level-right">
+      <a class="button is-primary" href="{% url 'produto_create' %}">Adicionar produto</a>
+    </div>
+  </div>
+
+  <table class="table is-fullwidth is-striped">
+    <thead><tr><th>Nome</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th></th></tr></thead>
+    <tbody>
+      {% for p in produtos %}
+      <tr>
+        <td>{{ p.nome }}</td>
+        <td>{{ p.categoria }}</td>
+        <td>R$ {{ p.preco_unitario }}</td>
+        <td>{{ p.estoque.quantidade|default:0 }}</td>
+        <td>
+          <a class="button is-small is-info" href="{% url 'produto_update' p.pk %}">Editar</a>
+          <a class="button is-small is-danger" href="{% url 'produto_delete' p.pk %}">Excluir</a>
+        </td>
+      </tr>
+      {% empty %}
+        <tr><td colspan="5">Nenhum produto cadastrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if is_paginated %}
+    <nav class="pagination" role="navigation">
+      {% if page_obj.has_previous %}<a class="pagination-previous" href="?page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+      {% if page_obj.has_next %}<a class="pagination-next" href="?page={{ page_obj.next_page_number }}">Próxima</a>{% endif %}
+    </nav>
+  {% endif %}
+</div>
+{% endblock %}

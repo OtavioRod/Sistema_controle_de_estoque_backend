@@ -1,0 +1,28 @@
+{% extends 'estoque/base.html' %}
+{% block content %}
+<div class="box">
+  <div class="level">
+    <div class="level-left"><h2 class="title is-4">Categorias</h2></div>
+    <div class="level-right">
+      <a class="button is-primary" href="{% url 'categoria_create' %}">Nova Categoria</a>
+    </div>
+  </div>
+
+  <table class="table is-fullwidth is-striped">
+    <thead><tr><th>Nome</th><th></th></tr></thead>
+    <tbody>
+      {% for c in categorias %}
+      <tr>
+        <td>{{ c.nome }}</td>
+        <td>
+          <a class="button is-small is-info" href="{% url 'categoria_update' c.pk %}">Editar</a>
+          <a class="button is-small is-danger" href="{% url 'categoria_delete' c.pk %}">Excluir</a>
+        </td>
+      </tr>
+      {% empty %}
+        <tr><td colspan="2">Nenhuma categoria cadastrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

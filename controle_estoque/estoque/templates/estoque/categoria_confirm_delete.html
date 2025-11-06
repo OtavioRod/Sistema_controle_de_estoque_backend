@@ -1,0 +1,11 @@
+{% extends 'estoque/base.html' %}
+{% block content %}
+<div class="box">
+  <h2 class="title is-5">Confirmar exclusão</h2>
+  <p>Tem certeza que deseja excluir a categoria <strong>{{ object.nome }}</strong> ?</p>
+  <form method="post">{% csrf_token %}
+    <button class="button is-danger" type="submit">Sim, excluir</button>
+    <a class="button is-light" href="{% url 'categoria_list' %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
